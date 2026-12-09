@@ -8,6 +8,9 @@ Required:
 Optional:
     - account_id
     - region
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -17,6 +20,10 @@ EOT
       name   = string
       policy = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
